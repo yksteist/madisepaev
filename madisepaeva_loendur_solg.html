@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madisepäeva loendur</title>
+
+<!-- Viikingistiilis font -->
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: black;
+    color: #FFD700;
+    font-family: 'UnifrakturCook', cursive;
+    overflow: hidden;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Ornament muster + logo */
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      url('https://www.transparenttextures.com/patterns/asfalt-dark.png') repeat,
+      url('./s6lg_kuldne.png') center/60% no-repeat;
+    opacity: 0.15;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 15px;
+  }
+
+  h1 {
+    font-size: clamp(26px, 4vw, 50px);
+    margin-bottom: 20px;
+  }
+
+  #countdown {
+    font-size: clamp(20px, 3vw, 38px);
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Madisepäeva lahingupaiga suurotsimiseni</h1>
+  <div id="countdown">Laen...</div>
+</div>
+
+<script>
+function updateCountdown() {
+  // 10:00 Eesti aja järgi (UTC+3 suvel)
+  const targetDate = new Date(Date.UTC(2025, 8, 6, 7, 0, 0));
+
+  const now = new Date();
+  const diff = targetDate - now;
+
+  if (diff <= 0) {
+    document.getElementById("countdown").textContent = "Üritus on alanud!";
+    return;
+  }
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+  document.getElementById("countdown").textContent =
+    `${days} päeva ${hours} tundi ${minutes} minutit ${seconds} sekundit`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
